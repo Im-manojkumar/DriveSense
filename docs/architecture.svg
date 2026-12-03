@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="820" viewBox="0 0 1180 820">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker></defs>
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="#f6f8fb" stroke="#f6f8fb" stroke-width="0"/>
+<text x="590.0" y="38" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#12202e" text-anchor="middle">DriveSense AI: processing pipeline</text>
+<text x="590.0" y="62" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#4b5a6a" text-anchor="middle">Everything below runs on the phone. No video or face image leaves the device.</text>
+<rect x="30" y="84" width="1120" height="560" rx="14" fill="#eaf3fc" stroke="#9ec9f0" stroke-width="1.5"/>
+<text x="60" y="108" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#2a6ea8" text-anchor="start">Analysis thread (background, one frame at a time, newest frame wins)</text>
+<rect x="55" y="124" width="190" height="70" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="150.0" y="155.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">Front camera</text>
+<text x="150.0" y="175.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">CameraX preview</text>
+<rect x="285" y="124" width="210" height="70" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="390.0" y="155.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">ImageAnalysis</text>
+<text x="390.0" y="175.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">640 x 480, KEEP_ONLY_LATEST</text>
+<rect x="535" y="124" width="200" height="70" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="635.0" y="155.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">Rotate upright</text>
+<text x="635.0" y="175.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">phone sensor is sideways</text>
+<rect x="775" y="124" width="350" height="70" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="950.0" y="155.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">MediaPipe Face Landmarker</text>
+<text x="950.0" y="175.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">478 landmarks incl. iris, CPU or GPU</text>
+<line x1="245" y1="159" x2="285" y2="159" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="495" y1="159" x2="535" y2="159" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="735" y1="159" x2="775" y2="159" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="55" y="244" width="1070" height="70" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="590.0" y="275.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">Per-frame features</text>
+<text x="590.0" y="295.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">EAR (eyes)   |   MAR (mouth)   |   head yaw and pitch   |   gaze from iris   |   face brightness and size</text>
+<line x1="950" y1="194" x2="950" y2="244" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="55" y="364" width="330" height="86" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="220.0" y="403.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">DrowsinessDetector</text>
+<text x="220.0" y="423.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">blink vs long closure, PERCLOS over 60 s</text>
+<rect x="425" y="364" width="330" height="86" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="590.0" y="403.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">YawnEventTracker</text>
+<text x="590.0" y="423.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">mouth open 1.2 s or more</text>
+<rect x="795" y="364" width="330" height="86" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="960.0" y="403.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">DistractionDetector</text>
+<text x="960.0" y="423.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">looking away 2 s or more</text>
+<line x1="220" y1="314" x2="220" y2="364" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="314" x2="590" y2="364" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="960" y1="314" x2="960" y2="364" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="55" y="494" width="1070" height="70" rx="10" fill="#ffffff" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="590.0" y="525.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">DriverRiskAnalyzer + DriverBehaviorEngine</text>
+<text x="590.0" y="545.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">score 0 to 100: SAFE / ATTENTION / WARNING / HIGH RISK, each episode counted once</text>
+<line x1="220" y1="450" x2="220" y2="494" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="450" x2="590" y2="494" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="960" y1="450" x2="960" y2="494" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="55" y="672" width="330" height="100" rx="10" fill="#ffffff" stroke="#c2571a" stroke-width="1.5"/>
+<text x="220.0" y="718.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">AlertController</text>
+<text x="220.0" y="738.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">cooldown, escalation</text>
+<text x="220" y="754" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">voice (TextToSpeech), vibration, alarm tone</text>
+<rect x="425" y="672" width="330" height="100" rx="10" fill="#ffffff" stroke="#3B9BE8" stroke-width="1.5"/>
+<text x="590.0" y="718.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">Compose UI (MVVM)</text>
+<text x="590.0" y="738.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">StateFlow: status, gauge, banner</text>
+<text x="590" y="754" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">live screen, floating window</text>
+<rect x="795" y="672" width="330" height="100" rx="10" fill="#ffffff" stroke="#6b4fbb" stroke-width="1.5"/>
+<text x="960.0" y="718.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#12202e" text-anchor="middle">Room + DataStore</text>
+<text x="960.0" y="738.0" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">trips, events, samples, labels</text>
+<text x="960" y="754" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4b5a6a" text-anchor="middle">history, charts, CSV export, settings</text>
+<line x1="220" y1="564" x2="220" y2="672" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="564" x2="590" y2="672" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="960" y1="564" x2="960" y2="672" stroke="#5b6b7b" stroke-width="2" marker-end="url(#a)"/>
+<text x="590.0" y="806" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6a7886" text-anchor="middle">Outputs and storage sit outside the analysis thread. Prototype driver-assistance system, not a certified safety device.</text>
+<text x="1120" y="108" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#2a6ea8" text-anchor="end">Calibrates to each driver in the first ~3 s</text>
+</svg>
